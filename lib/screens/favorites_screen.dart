@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../colors.dart';
+import '../models/nft_item.dart';
 import '../components/product_card.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -22,59 +22,30 @@ class FavoritesScreen extends StatelessWidget {
         ),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: ProductCard(
-                      productName: 'Favorite 1',
-                      productPhoto: 'assets/nfts/first_nft.png',
-                      ownerName: 'Creator',
-                      profilePicture: 'assets/nfts/fourth_nft.png',
-                      price: 3.5,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: ProductCard(
-                      productName: 'Favorite 2',
-                      productPhoto: 'assets/nfts/third_nft.png',
-                      ownerName: 'Artist',
-                      profilePicture: 'assets/nfts/second_nft.png',
-                      price: 5.2,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: ProductCard(
-                      productName: 'Favorite 3',
-                      productPhoto: 'assets/nfts/fifth_nft.png',
-                      ownerName: 'Designer',
-                      profilePicture: 'assets/nfts/sixth_nft.png',
-                      price: 2.8,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: ProductCard(
-                      productName: 'Favorite 4',
-                      productPhoto: 'assets/nfts/fourth_nft.png',
-                      ownerName: 'Creator',
-                      profilePicture: 'assets/nfts/first_nft.png',
-                      price: 4.1,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+          padding:
+              const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 20),
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              childAspectRatio: 0.65,
+            ),
+            itemCount: getAllNFTs().where((nft) => nft.isFavorite).length,
+            itemBuilder: (context, index) {
+              final favoriteNFTs =
+                  getAllNFTs().where((nft) => nft.isFavorite).toList();
+              final nft = favoriteNFTs[index];
+              return ProductCard(
+                productName: nft.name,
+                productPhoto: nft.image,
+                ownerName: nft.owner,
+                profilePicture: nft.ownerImage,
+                price: nft.price,
+              );
+            },
           ),
         ),
       ),

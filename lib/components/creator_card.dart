@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import '../colors.dart';
 
 class CreatorCard extends StatelessWidget {
-  String creatorName;
-  String profilePicture;
+  final String creatorName;
+  final String profilePicture;
 
-  CreatorCard({
+  const CreatorCard({
     super.key,
     required this.profilePicture,
     required this.creatorName,

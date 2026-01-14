@@ -3,11 +3,11 @@ import 'package:nft_app/colors.dart';
 import 'package:nft_app/components/price_card.dart';
 
 class TopSeller extends StatelessWidget {
-  String profilePicture;
-  String name;
-  double price;
+  final String profilePicture;
+  final String name;
+  final double price;
 
-  TopSeller({
+  const TopSeller({
     super.key,
     required this.profilePicture,
     required this.name,
@@ -17,7 +17,7 @@ class TopSeller extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => {print('Top Seller')},
+      onTap: () {},
       child: Container(
         width: 260,
         height: 75,

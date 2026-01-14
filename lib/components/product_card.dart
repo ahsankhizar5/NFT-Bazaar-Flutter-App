@@ -3,13 +3,13 @@ import 'package:nft_app/components/product_info_card.dart';
 import '../screens/nft_detail_screen.dart';
 
 class ProductCard extends StatelessWidget {
-  String productName;
-  String productPhoto;
-  String ownerName;
-  String profilePicture;
-  double price;
+  final String productName;
+  final String productPhoto;
+  final String ownerName;
+  final String profilePicture;
+  final double price;
 
-  ProductCard({
+  const ProductCard({
     super.key,
     required this.productName,
     required this.productPhoto,

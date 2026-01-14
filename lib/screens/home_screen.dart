@@ -1,14 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:dot_navigation_bar/dot_navigation_bar.dart';
 import '../colors.dart';
 import '../components/product_card.dart';
 import '../components/scrollable_product.dart';
 import '../components/top_seller.dart';
-import 'favorites_screen.dart';
 import 'cart_screen.dart';
 import 'profile_screen.dart';
-import 'nft_detail_screen.dart';
+import 'search_screen.dart';
+import 'notifications_screen.dart';
+import 'wallet_screen.dart';
 
 bool isFavourite = true;
 
@@ -22,49 +22,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   var _selectedTab = _SelectedTab.home;
 
-  void _handleIndexChanged(int i) {
-    setState(() {
-      _selectedTab = _SelectedTab.values[i];
-    });
-
-    // Navigate to different screens
-    switch (_selectedTab) {
-      case _SelectedTab.home:
-        // Already on home, do nothing
-        break;
-      case _SelectedTab.favorite:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const FavoritesScreen()),
-        ).then((_) {
-          setState(() {
-            _selectedTab = _SelectedTab.home;
-          });
-        });
-        break;
-      case _SelectedTab.search:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const CartScreen()),
-        ).then((_) {
-          setState(() {
-            _selectedTab = _SelectedTab.home;
-          });
-        });
-        break;
-      case _SelectedTab.person:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const ProfileScreen()),
-        ).then((_) {
-          setState(() {
-            _selectedTab = _SelectedTab.home;
-          });
-        });
-        break;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,50 +32,65 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             InkWell(
-              onTap: () => {
-                print('Logo reacts'),
-              },
-              child: Container(
-                child: Row(
-                  children: [
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.purple.shade700,
-                            Colors.blue.shade500
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
+              onTap: () {},
+              child: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Colors.purple.shade700, Colors.blue.shade500],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                       ),
-                      child: const Icon(
-                        Icons.diamond,
-                        color: Colors.white,
-                        size: 24,
-                      ),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'NFT Bazaar',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
+                    child: const Icon(
+                      Icons.diamond,
+                      color: Colors.white,
+                      size: 24,
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Text(
+                    'NFT Bazaar',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ],
               ),
             ),
-            IconButton(
-              onPressed: () => {},
-              icon: const Icon(CupertinoIcons.bell),
-              color: Colors.black,
-              splashRadius: 20,
+            Row(
+              children: [
+                IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const WalletScreen()),
+                    );
+                  },
+                  icon: const Icon(CupertinoIcons.creditcard),
+                  color: Colors.black,
+                  splashRadius: 20,
+                ),
+                IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const NotificationsScreen()),
+                    );
+                  },
+                  icon: const Icon(CupertinoIcons.bell),
+                  color: Colors.black,
+                  splashRadius: 20,
+                ),
+              ],
             ),
           ],
         ),
@@ -423,7 +395,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                        builder: (context) => const FavoritesScreen()),
+                        builder: (context) => const SearchScreen()),
                   ).then((_) {
                     setState(() {
                       _selectedTab = _SelectedTab.home;
@@ -431,7 +403,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   });
                 },
                 icon: Icon(
-                  CupertinoIcons.square_grid_2x2,
+                  Icons.search,
                   size: 28,
                   color: _selectedTab == _SelectedTab.favorite
                       ? Colors.blue.shade700

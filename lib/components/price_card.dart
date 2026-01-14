@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../colors.dart';
 
 class PriceCard extends StatelessWidget {
-  double priceETH;
+  final double priceETH;
 
-  PriceCard({
+  const PriceCard({
     super.key,
     required this.priceETH,
   });

@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../colors.dart';
+import '../components/bid_success_dialog.dart';
 
 class NFTDetailScreen extends StatefulWidget {
   final String image;
@@ -58,17 +58,15 @@ class _NFTDetailScreenState extends State<NFTDetailScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // NFT Image
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(30),
-                  child: Image.asset(
-                    widget.image,
-                    height: 350,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+                child: Image.asset(
+                  widget.image,
+                  height: 400,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                 ),
               ),
             ),
@@ -163,25 +161,20 @@ class _NFTDetailScreenState extends State<NFTDetailScreen> {
                         ),
                         ElevatedButton(
                           onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Added to cart!'),
-                                duration: Duration(seconds: 2),
-                              ),
-                            );
+                            BidSuccessDialog.show(context);
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.purple.shade700,
+                            backgroundColor: Colors.cyan.shade600,
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 40,
+                              horizontal: 35,
                               vertical: 15,
                             ),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(15),
+                              borderRadius: BorderRadius.circular(25),
                             ),
                           ),
                           child: const Text(
-                            'Buy Now',
+                            'Place Bid Now',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,

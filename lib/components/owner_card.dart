@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:nft_app/colors.dart';
 
 class OwnerCard extends StatelessWidget {
-  String ownerName;
-  String profilePicture;
+  final String ownerName;
+  final String profilePicture;
 
-  OwnerCard({
+  const OwnerCard({
     super.key,
     required this.profilePicture,
     required this.ownerName,

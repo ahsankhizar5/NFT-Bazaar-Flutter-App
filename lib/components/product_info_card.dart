@@ -4,12 +4,12 @@ import 'package:nft_app/components/price_card.dart';
 import '../colors.dart';
 
 class ProductInfoCard extends StatelessWidget {
-  String productName;
-  String ownerName;
-  String profilePicture;
-  double price;
+  final String productName;
+  final String ownerName;
+  final String profilePicture;
+  final double price;
 
-  ProductInfoCard({
+  const ProductInfoCard({
     super.key,
     required this.productName,
     required this.ownerName,

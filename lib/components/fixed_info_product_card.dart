@@ -6,14 +6,14 @@ import '../components/price_card.dart';
 import '../components/owner_card.dart';
 
 class FixedInfoProductCard extends StatelessWidget {
-  String image;
-  String itemName;
-  String creatorName;
-  String ownerName;
-  double price;
-  bool isFavorite;
+  final String image;
+  final String itemName;
+  final String creatorName;
+  final String ownerName;
+  final double price;
+  final bool isFavorite;
 
-  FixedInfoProductCard({
+  const FixedInfoProductCard({
     super.key,
     required this.image,
     required this.itemName,
@@ -26,7 +26,7 @@ class FixedInfoProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => {print('Fixed Info Product Card')},
+      onTap: () {},
       child: Container(
         height: 170,
         width: 250,
@@ -57,13 +57,11 @@ class FixedInfoProductCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    child: Text(
-                      itemName,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
+                  Text(
+                    itemName,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
                     ),
                   ),
                   const SizedBox(

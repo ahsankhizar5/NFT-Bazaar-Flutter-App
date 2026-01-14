@@ -3,14 +3,14 @@ import 'package:nft_app/components/fixed_info_product_card.dart';
 import '../screens/nft_detail_screen.dart';
 
 class ScrollableProduct extends StatelessWidget {
-  String image;
-  String itemName;
-  String creatorName;
-  String ownerName;
-  double price;
-  bool isFavorite;
+  final String image;
+  final String itemName;
+  final String creatorName;
+  final String ownerName;
+  final double price;
+  final bool isFavorite;
 
-  ScrollableProduct({
+  const ScrollableProduct({
     super.key,
     required this.image,
     required this.itemName,

@@ -1,146 +1,238 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../colors.dart';
+import '../models/nft_item.dart';
 import '../components/product_card.dart';
+import 'notifications_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({Key? key}) : super(key: key);
 
   @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final myWorkNFTs = getAllNFTs().take(8).toList();
+    final likedNFTs = getAllNFTs().where((nft) => nft.isFavorite).toList();
+
     return Scaffold(
       backgroundColor: backgroundColor,
-      appBar: AppBar(
-        elevation: 0,
-        title: const Text(
-          'My Profile',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
-        ),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings, color: Colors.black),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
-              // Profile Header
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: greyColor.withOpacity(0.3),
-                      spreadRadius: 2,
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Header with gradient background
+            Container(
+              height: 230,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Colors.blue.shade700, Colors.blue.shade400],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-                child: Column(
-                  children: [
-                    CircleAvatar(
-                      radius: 50,
-                      backgroundImage:
-                          const AssetImage('assets/nfts/first_nft.png'),
-                    ),
-                    const SizedBox(height: 15),
-                    const Text(
-                      '@nft_collector',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      'NFT Enthusiast & Collector',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[600],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              ),
+              child: Column(
+                children: [
+                  // AppBar
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        _buildStatColumn('Collections', '24'),
-                        _buildStatColumn('Owned', '156'),
-                        _buildStatColumn('Created', '8'),
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Colors.purple.shade700,
+                                Colors.blue.shade500
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(
+                            Icons.diamond,
+                            color: Colors.white,
+                            size: 24,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(
+                            CupertinoIcons.bell,
+                            color: Colors.white,
+                          ),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const NotificationsScreen()),
+                            );
+                          },
+                        ),
                       ],
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 30),
-              const Align(
-                alignment: Alignment.topLeft,
-                child: Text(
-                  'My Collection',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 20,
                   ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: ProductCard(
-                      productName: 'My NFT 1',
-                      productPhoto: 'assets/nfts/second_nft.png',
-                      ownerName: 'Me',
-                      profilePicture: 'assets/nfts/first_nft.png',
-                      price: 4.5,
+                  const SizedBox(height: 10),
+                  // Profile Image
+                  const CircleAvatar(
+                    radius: 40,
+                    backgroundColor: Colors.white,
+                    child: CircleAvatar(
+                      radius: 37,
+                      backgroundImage: AssetImage('assets/nfts/first_nft.png'),
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: ProductCard(
-                      productName: 'My NFT 2',
-                      productPhoto: 'assets/nfts/sixth_nft.png',
-                      ownerName: 'Me',
-                      profilePicture: 'assets/nfts/first_nft.png',
-                      price: 3.2,
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Ismuhanahrkhizar',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+                  // Stats
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _buildStatColumn('120k', 'ArtWorks'),
+                      Container(
+                        width: 1,
+                        height: 40,
+                        color: Colors.white.withOpacity(0.3),
+                      ),
+                      _buildStatColumn('120k', 'Auctions'),
+                      Container(
+                        width: 1,
+                        height: 40,
+                        color: Colors.white.withOpacity(0.3),
+                      ),
+                      _buildStatColumn('255 ETH', 'Earning'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            // Tabs
+            Container(
+              color: Colors.white,
+              child: TabBar(
+                controller: _tabController,
+                labelColor: Colors.black,
+                unselectedLabelColor: Colors.grey,
+                indicatorColor: Colors.blue.shade700,
+                indicatorWeight: 3,
+                tabs: const [
+                  Tab(text: 'My Work'),
+                  Tab(text: 'Liked'),
+                ],
+              ),
+            ),
+
+            // Tab Content
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  // My Work Tab
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 20, right: 20, top: 20, bottom: 20),
+                    child: GridView.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 10,
+                        mainAxisSpacing: 10,
+                        childAspectRatio: 0.65,
+                      ),
+                      itemCount: myWorkNFTs.length,
+                      itemBuilder: (context, index) {
+                        final nft = myWorkNFTs[index];
+                        return ProductCard(
+                          productName: nft.name,
+                          productPhoto: nft.image,
+                          ownerName: nft.owner,
+                          profilePicture: nft.ownerImage,
+                          price: nft.price,
+                        );
+                      },
+                    ),
+                  ),
+                  // Liked Tab
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 20, right: 20, top: 20, bottom: 20),
+                    child: GridView.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 10,
+                        mainAxisSpacing: 10,
+                        childAspectRatio: 0.65,
+                      ),
+                      itemCount: likedNFTs.length,
+                      itemBuilder: (context, index) {
+                        final nft = likedNFTs[index];
+                        return ProductCard(
+                          productName: nft.name,
+                          productPhoto: nft.image,
+                          ownerName: nft.owner,
+                          profilePicture: nft.ownerImage,
+                          price: nft.price,
+                        );
+                      },
                     ),
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildStatColumn(String label, String value) {
+  Widget _buildStatColumn(String value, String label) {
     return Column(
       children: [
         Text(
           value,
           style: const TextStyle(
-            fontSize: 20,
+            fontSize: 18,
             fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 3),
         Text(
           label,
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: Colors.white.withOpacity(0.9),
           ),
         ),
       ],
