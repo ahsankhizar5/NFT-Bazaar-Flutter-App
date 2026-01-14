@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        title: 'Flutter Demo',
+        title: 'NFT Bazaar App',
         theme: ThemeData(
           useMaterial3: true,
           appBarTheme: const AppBarTheme(

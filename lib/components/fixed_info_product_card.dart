@@ -14,6 +14,7 @@ class FixedInfoProductCard extends StatelessWidget {
   bool isFavorite;
 
   FixedInfoProductCard({
+    super.key,
     required this.image,
     required this.itemName,
     required this.creatorName,
@@ -59,7 +60,7 @@ class FixedInfoProductCard extends StatelessWidget {
                   Container(
                     child: Text(
                       itemName,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                       ),
@@ -74,8 +75,8 @@ class FixedInfoProductCard extends StatelessWidget {
               const SizedBox(
                 height: 5,
               ),
-              Row(
-                children: const [
+              const Row(
+                children: [
                   Text('Creator'),
                   SizedBox(
                     width: 50,
@@ -106,8 +107,8 @@ class FixedInfoProductCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _placeBidButton(),
-                  Stack(
-                    children: const [
+                  const Stack(
+                    children: [
                       MyIconButton(),
                     ],
                   ),
@@ -150,7 +151,7 @@ Widget _placeBidButton() {
   return ElevatedButton(
     onPressed: () => {},
     style: ButtonStyle(
-      backgroundColor: MaterialStateProperty.all(darkBlueColor),
+      backgroundColor: WidgetStateProperty.all(darkBlueColor),
     ),
     child: const Text(
       'Place a Bid',

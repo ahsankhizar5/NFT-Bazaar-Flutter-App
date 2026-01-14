@@ -24,8 +24,9 @@ if (flutterVersionName == null) {
 
 android {
     namespace = "com.example.nft_app"
-    compileSdkVersion flutter.compileSdkVersion
-    ndkVersion flutter.ndkVersion
+    compileSdk 36
+    buildToolsVersion "36.1.0"
+    ndkVersion "25.2.9519653"
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

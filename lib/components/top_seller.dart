@@ -8,6 +8,7 @@ class TopSeller extends StatelessWidget {
   double price;
 
   TopSeller({
+    super.key,
     required this.profilePicture,
     required this.name,
     required this.price,
@@ -20,14 +21,14 @@ class TopSeller extends StatelessWidget {
       child: Container(
         width: 260,
         height: 75,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: whiteColor,
-          borderRadius: const BorderRadius.all(
-            const Radius.circular(10),
+          borderRadius: BorderRadius.all(
+            Radius.circular(10),
           ),
         ),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           child: Stack(
             children: [
               Align(
@@ -44,7 +45,7 @@ class TopSeller extends StatelessWidget {
                   children: [
                     Text(
                       name,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 17,
                       ),

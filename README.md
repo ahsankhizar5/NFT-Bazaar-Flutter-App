@@ -23,6 +23,6 @@ flutter run
 
 ```bash
 
-https://www.figma.com/file/DiEhEw3u2QY0unDilNMJr9/Nft-App-(Community)?node-id=36%3A6
+https://www.figma.com/design/bscqGMJzqlk5zu6YYrobSM/NFT-Bazaar-%E2%80%93-Flutter-App-UI-by-Ahsan-Khizar?node-id=36-6&p=f&t=iMBGcag3AlhP7cI8-0
 
 ```

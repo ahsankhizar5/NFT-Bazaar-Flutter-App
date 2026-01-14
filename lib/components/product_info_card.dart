@@ -10,6 +10,7 @@ class ProductInfoCard extends StatelessWidget {
   double price;
 
   ProductInfoCard({
+    super.key,
     required this.productName,
     required this.ownerName,
     required this.profilePicture,
@@ -20,7 +21,6 @@ class ProductInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 150,
-      width: 160,
       decoration: BoxDecoration(
         color: whiteColor,
         borderRadius: const BorderRadius.all(
@@ -62,8 +62,7 @@ class ProductInfoCard extends StatelessWidget {
             ),
             Align(
               alignment: Alignment.center,
-              child: SizedBox(
-                width: ownerName.length * 15,
+              child: FittedBox(
                 child: OwnerCard(
                     profilePicture: profilePicture, ownerName: ownerName),
               ),

@@ -6,6 +6,7 @@ class OwnerCard extends StatelessWidget {
   String profilePicture;
 
   OwnerCard({
+    super.key,
     required this.profilePicture,
     required this.ownerName,
   });

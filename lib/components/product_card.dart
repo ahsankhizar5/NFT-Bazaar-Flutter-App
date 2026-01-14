@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nft_app/components/product_info_card.dart';
+import '../screens/nft_detail_screen.dart';
 
 class ProductCard extends StatelessWidget {
   String productName;
@@ -9,6 +10,7 @@ class ProductCard extends StatelessWidget {
   double price;
 
   ProductCard({
+    super.key,
     required this.productName,
     required this.productPhoto,
     required this.ownerName,
@@ -18,29 +20,53 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 270,
-      child: Stack(
-        children: [
-          Positioned(
-            top: 120,
-            child: SizedBox(
-              child: ProductInfoCard(
-                  productName: productName,
-                  ownerName: ownerName,
-                  profilePicture: profilePicture,
-                  price: price),
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => NFTDetailScreen(
+              image: productPhoto,
+              itemName: productName,
+              creatorName: 'Creator',
+              ownerName: ownerName,
+              price: price,
             ),
           ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(30.0),
-            child: Image(
-              image: AssetImage(productPhoto),
-              height: 160,
-              width: 160,
+        );
+      },
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          double cardWidth = constraints.maxWidth;
+          return SizedBox(
+            height: 270,
+            width: cardWidth,
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 120,
+                  child: SizedBox(
+                    width: cardWidth,
+                    child: ProductInfoCard(
+                        productName: productName,
+                        ownerName: ownerName,
+                        profilePicture: profilePicture,
+                        price: price),
+                  ),
+                ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(30.0),
+                  child: Image(
+                    image: AssetImage(productPhoto),
+                    height: 160,
+                    width: cardWidth,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }

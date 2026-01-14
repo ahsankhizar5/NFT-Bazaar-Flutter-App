@@ -5,6 +5,7 @@ class PriceCard extends StatelessWidget {
   double priceETH;
 
   PriceCard({
+    super.key,
     required this.priceETH,
   });
 

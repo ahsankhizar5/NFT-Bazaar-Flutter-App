@@ -5,6 +5,10 @@ import '../colors.dart';
 import '../components/product_card.dart';
 import '../components/scrollable_product.dart';
 import '../components/top_seller.dart';
+import 'favorites_screen.dart';
+import 'cart_screen.dart';
+import 'profile_screen.dart';
+import 'nft_detail_screen.dart';
 
 bool isFavourite = true;
 
@@ -22,12 +26,49 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _selectedTab = _SelectedTab.values[i];
     });
+
+    // Navigate to different screens
+    switch (_selectedTab) {
+      case _SelectedTab.home:
+        // Already on home, do nothing
+        break;
+      case _SelectedTab.favorite:
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+        ).then((_) {
+          setState(() {
+            _selectedTab = _SelectedTab.home;
+          });
+        });
+        break;
+      case _SelectedTab.search:
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const CartScreen()),
+        ).then((_) {
+          setState(() {
+            _selectedTab = _SelectedTab.home;
+          });
+        });
+        break;
+      case _SelectedTab.person:
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const ProfileScreen()),
+        ).then((_) {
+          setState(() {
+            _selectedTab = _SelectedTab.home;
+          });
+        });
+        break;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
+      backgroundColor: backgroundColor,
       appBar: AppBar(
         elevation: 0,
         title: Row(
@@ -38,14 +79,31 @@ class _HomeScreenState extends State<HomeScreen> {
                 print('Logo reacts'),
               },
               child: Container(
-                child: const Row(
+                child: Row(
                   children: [
-                    Image(
-                      image: AssetImage('assets/logo.png'),
-                      width: 50,
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.purple.shade700,
+                            Colors.blue.shade500
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(
+                        Icons.diamond,
+                        color: Colors.white,
+                        size: 24,
+                      ),
                     ),
-                    Text(
-                      'nftApp',
+                    const SizedBox(width: 8),
+                    const Text(
+                      'NFT Bazaar',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -68,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SingleChildScrollView(
         child: Padding(
           padding:
-              const EdgeInsets.only(top: 30, bottom: 30, left: 30, right: 0),
+              const EdgeInsets.only(top: 20, bottom: 100, left: 16, right: 16),
           child: Column(
             children: [
               const Align(
@@ -88,6 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 height: 380,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.zero,
                   children: [
                     ScrollableProduct(
                       image: 'assets/nfts/first_nft.png',
@@ -141,9 +200,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       price: 2.2,
                       isFavorite: false,
                     ),
-                    const SizedBox(
-                      width: 30,
-                    ),
                   ],
                 ),
               ),
@@ -177,6 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 height: 75,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.zero,
                   children: [
                     TopSeller(
                       profilePicture: 'assets/nfts/first_nft.png',
@@ -207,9 +264,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       name: 'HuHuHuHuHu',
                       price: 6.2,
                     ),
-                    const SizedBox(
-                      width: 30,
-                    ),
                   ],
                 ),
               ),
@@ -229,141 +283,202 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(
                 height: 20,
               ),
-              Align(
-                alignment: Alignment.center,
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                    right: 30,
-                  ),
-                  child: Column(
+              Column(
+                children: [
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/first_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/fourth_nft.png',
-                              price: 2.2),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/second_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/third_nft.png',
-                              price: 2.2),
-                        ],
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/first_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/fourth_nft.png',
+                          price: 2.2,
+                        ),
                       ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/fifth_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/sixth_nft.png',
-                              price: 2.2),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/third_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/second_nft.png',
-                              price: 2.2),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/fourth_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/second_nft.png',
-                              price: 2.2),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/second_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/second_nft.png',
-                              price: 2.2),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/first_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/fourth_nft.png',
-                              price: 2.2),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          ProductCard(
-                              productName: 'someone',
-                              productPhoto: 'assets/nfts/sixth_nft.png',
-                              ownerName: 'someone',
-                              profilePicture: 'assets/nfts/third_nft.png',
-                              price: 2.2),
-                        ],
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/second_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/third_nft.png',
+                          price: 2.2,
+                        ),
                       ),
                     ],
                   ),
-                ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/fifth_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/sixth_nft.png',
+                          price: 2.2,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/third_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/second_nft.png',
+                          price: 2.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/fourth_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/second_nft.png',
+                          price: 2.2,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/second_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/second_nft.png',
+                          price: 2.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/first_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/fourth_nft.png',
+                          price: 2.2,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ProductCard(
+                          productName: 'someone',
+                          productPhoto: 'assets/nfts/sixth_nft.png',
+                          ownerName: 'someone',
+                          profilePicture: 'assets/nfts/third_nft.png',
+                          price: 2.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
         ),
       ),
       bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: DotNavigationBar(
-          margin: const EdgeInsets.only(left: 10, right: 10),
-          currentIndex: _SelectedTab.values.indexOf(_selectedTab),
-          dotIndicatorColor: lightBlueColor,
-          unselectedItemColor: Colors.grey[300],
-          // enableFloatingNavBar: false,
-          onTap: _handleIndexChanged,
-          items: [
-            /// Home
-            DotNavigationBarItem(
-              icon: const Icon(Icons.home),
-              selectedColor: Colors.black,
-            ),
-
-            /// Likes
-            DotNavigationBarItem(
-              icon: const Icon(CupertinoIcons.square_grid_2x2),
-              selectedColor: Colors.black,
-            ),
-
-            /// Search
-            DotNavigationBarItem(
-              icon: const Icon(CupertinoIcons.shopping_cart),
-              selectedColor: Colors.black,
-            ),
-
-            /// Profile
-            DotNavigationBarItem(
-              icon: const Icon(Icons.person),
-              selectedColor: Colors.black,
-            ),
-          ],
+        padding: const EdgeInsets.all(20),
+        child: Container(
+          height: 70,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(35),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 15,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    _selectedTab = _SelectedTab.home;
+                  });
+                },
+                icon: Icon(
+                  Icons.home_outlined,
+                  size: 28,
+                  color: _selectedTab == _SelectedTab.home
+                      ? Colors.blue.shade700
+                      : Colors.grey.shade400,
+                ),
+              ),
+              IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const FavoritesScreen()),
+                  ).then((_) {
+                    setState(() {
+                      _selectedTab = _SelectedTab.home;
+                    });
+                  });
+                },
+                icon: Icon(
+                  CupertinoIcons.square_grid_2x2,
+                  size: 28,
+                  color: _selectedTab == _SelectedTab.favorite
+                      ? Colors.blue.shade700
+                      : Colors.grey.shade400,
+                ),
+              ),
+              IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const CartScreen()),
+                  ).then((_) {
+                    setState(() {
+                      _selectedTab = _SelectedTab.home;
+                    });
+                  });
+                },
+                icon: Icon(
+                  CupertinoIcons.cart,
+                  size: 28,
+                  color: _selectedTab == _SelectedTab.search
+                      ? Colors.blue.shade700
+                      : Colors.grey.shade400,
+                ),
+              ),
+              IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const ProfileScreen()),
+                  ).then((_) {
+                    setState(() {
+                      _selectedTab = _SelectedTab.home;
+                    });
+                  });
+                },
+                icon: Icon(
+                  Icons.person_outline,
+                  size: 28,
+                  color: _selectedTab == _SelectedTab.person
+                      ? Colors.blue.shade700
+                      : Colors.grey.shade400,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

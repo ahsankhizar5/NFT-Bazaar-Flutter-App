@@ -6,6 +6,7 @@ class CreatorCard extends StatelessWidget {
   String profilePicture;
 
   CreatorCard({
+    super.key,
     required this.profilePicture,
     required this.creatorName,
   });
@@ -15,8 +16,8 @@ class CreatorCard extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: lightGreyColor,
-        borderRadius: const BorderRadius.all(
-          const Radius.circular(30),
+        borderRadius: BorderRadius.all(
+          Radius.circular(30),
         ),
       ),
       child: Padding(
