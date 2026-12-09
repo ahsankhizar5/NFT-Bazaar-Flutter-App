@@ -1,176 +1,88 @@
-# 💎 NFT Bazaar - Flutter App
+# NFT Bazaar (Flutter Material 3 App)
 
-<div align="center">
-  <img src="git-images/first_screen.png" height="500px"/>
-  <img src="git-images/second_screen.png" height="500px"/>
-</div>
+**Interactive Browser Preview:** [ahsankhizar5.github.io/NFT-Bazaar-Flutter-App](https://ahsankhizar5.github.io/NFT-Bazaar-Flutter-App/)
 
-## 📱 About
+![NFT Bazaar Prism Gallery Preview](git-images/prism-hero.png)
 
-NFT Bazaar is a modern, feature-rich Flutter application for browsing, discovering, and managing NFT collections. Built with Flutter's latest features and Material Design 3, this app provides a seamless experience for NFT enthusiasts.
+I've built **NFT Bazaar** in **Flutter (Dart)** using **Material Design 3** (`useMaterial3: true`), `LayoutBuilder` responsive constraints, and zero heavy state-management dependencies. If you don't want to install Android Studio or Xcode just to inspect my mobile UI work, you can open the live browser preview above. You'll be able to tap through the Home feed, Search filters, NFT Detail bid modal, Shopping Cart, and ETH Wallet using the exact 6 PNG artworks bundled in `assets/nfts/`.
 
-## ✨ Features
+## Why I Built It This Way
 
-### 🏠 Core Features
-- **Home Screen**: Browse trending NFTs, top sellers, and recent additions
-- **Search & Filter**: Real-time search with category filtering and smart recommendations
-- **NFT Details**: View detailed information, creator/owner profiles, and place bids
-- **Favorites**: Save and organize your favorite NFT collections
-- **Shopping Cart**: Add items to cart with remove functionality and checkout flow
-- **Profile Management**: View your artwork, liked items, and earnings statistics
+Most Flutter marketplace templates pull in ten packages before they've rendered a single card, so they break as soon as Dart updates. I wanted a clean Figma-to-Flutter reference that stays lean, doesn't overflow on compact phones, and runs offline without waiting on Web3 RPC keys. You'll find **20 Dart files** (`2,849` lines of code) split into models, screens, and modular widgets that you can read in one sitting.
 
-### 💰 Advanced Features
-- **Digital Wallet**: 
-  - View ETH balance and USD equivalent
-  - Transaction history with timestamps
-  - Quick actions: Add Funds, Send, Receive
-  
-- **Notifications**: Stay updated with bid updates, purchases, and sales
-- **Responsive Design**: Optimized for various screen sizes
-- **Smooth Navigation**: Custom rounded navigation bar with intuitive icons
+## What Is Inside `lib/`
 
-## 🎨 Screens
+- **8 Working Screens (`lib/screens/`):**
+  - `home_screen.dart`: Trending carousel, Top Sellers strip, Recent 2-column grid, and rounded bottom bar (`dot_navigation_bar`).
+  - `search_screen.dart`: Live keyword search with category filtering across all 17 items.
+  - `nft_detail_screen.dart`: Full collectible view with creator/owner badges, favorite toggle, and bid confirmation via `BidSuccessDialog`.
+  - `favorites_screen.dart`: Saved items board.
+  - `cart_screen.dart`: Cart item removal, ETH subtotal calculation, and checkout confirmation.
+  - `profile_screen.dart`: Tabbed collector profile (`My Work` and `Liked`).
+  - `wallet_screen.dart`: Violet-to-blue ETH balance card (`254.85 ETH`), balance actions, and timestamped transaction rows.
+  - `notifications_screen.dart`: Activity log for bids and sales.
+- **9 Reusable UI Widgets (`lib/components/`):** `ProductCard`, `ScrollableProduct`, `ProductInfoCard`, `FixedInfoProductCard`, `CreatorCard`, `OwnerCard`, `PriceCard`, `TopSeller`, and `BidSuccessDialog`.
+- **17 Local Collectibles (`lib/models/nft_item.dart`):** Deterministic sample catalog across 11 art categories so the app boots immediately and won't fail when you aren't connected to a testnet.
 
-- ✅ Home Screen (Trending, Top Sellers, Recent NFTs)
-- ✅ Search Screen (Live filtering & recommendations)
-- ✅ NFT Detail Screen (Full info, bid placement)
-- ✅ Favorites Screen (Saved collections)
-- ✅ Cart Screen (Remove items, checkout)
-- ✅ Profile Screen (My Work & Liked tabs)
-- ✅ Wallet Screen (Balance, transactions)
-- ✅ Notifications Screen
+## Tech Stack & Design System
 
-## 🛠️ Tech Stack
+| Layer | Implementation |
+| :--- | :--- |
+| Framework | Flutter SDK (Dart `>=2.17.1 <3.0.0`), Material Design 3 |
+| Navigation & State | `StatefulWidget` (`setState`) + Flutter `Navigator` |
+| Packages | `cupertino_icons`, `dot_navigation_bar` |
+| Color Tokens (`lib/colors.dart`) | `#FAFAFA` surface, `#3D0679` -> `#8839E3` royal violet gradient, `#00E9FF` -> `#00CCF5` cyan accent |
+| Figma Source | [NFT Bazaar Figma UI by Ahsan Khizar](https://www.figma.com/design/bscqGMJzqlk5zu6YYrobSM/NFT-Bazaar-%E2%80%93-Flutter-App-UI-by-Ahsan-Khizar?node-id=36-6&p=f&t=iMBGcag3AlhP7cI8-0) |
 
-- **Framework**: Flutter SDK (Dart)
-- **Design**: Material Design 3
-- **State Management**: StatefulWidget with setState
-- **Navigation**: Named routes with Navigator 2.0
-- **UI Components**: Custom widgets with LayoutBuilder for responsiveness
-- **Icons**: Cupertino Icons & Material Icons
+## Run Locally
 
-## 📦 Project Structure
+1. Clone my repo and install Flutter dependencies:
 
-```
-lib/
-├── main.dart                 # App entry point
-├── colors.dart               # Color constants
-├── models/
-│   └── nft_item.dart        # NFT data model (17 sample items)
-├── screens/
-│   ├── home_screen.dart     # Main landing page
-│   ├── search_screen.dart   # Search & filter
-│   ├── nft_detail_screen.dart
-│   ├── favorites_screen.dart
-│   ├── cart_screen.dart
-│   ├── profile_screen.dart
-│   ├── wallet_screen.dart
-│   └── notifications_screen.dart
-└── components/
-    ├── product_card.dart
-    ├── scrollable_product.dart
-    ├── creator_card.dart
-    ├── owner_card.dart
-    ├── price_card.dart
-    ├── top_seller.dart
-    └── bid_success_dialog.dart
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Flutter SDK (>=2.17.1 <3.0.0)
-- Dart SDK
-- Android Studio / VS Code
-- Android SDK (API 36) or iOS development setup
-
-### Installation
-
-1. **Clone the repository**
 ```bash
-git clone https://github.com/ahsankhizar5/NFT-Bazaar-Flutter-App
+git clone https://github.com/ahsankhizar5/NFT-Bazaar-Flutter-App.git
 cd NFT-Bazaar-Flutter-App
-```
-
-2. **Install dependencies**
-```bash
 flutter pub get
 ```
 
-3. **Run the app**
+2. Run the catalog and widget tests so you know everything passes on your machine:
+
 ```bash
-# Check available devices
+flutter test
+```
+
+3. Launch on your connected phone or emulator:
+
+```bash
 flutter devices
-
-# Run on connected device
 flutter run
-
-# Run in release mode
-flutter run --release
 ```
 
-## 📱 Build Instructions
+4. Build an Android release bundle when you're ready to test on hardware:
 
-### Android
 ```bash
-flutter build apk --release          # Build APK
-flutter build appbundle --release    # Build App Bundle for Play Store
+flutter build apk --release
+flutter build appbundle --release
 ```
 
-### iOS
-```bash
-flutter build ios --release
+## Project Structure
+
+```text
+NFT-Bazaar-Flutter-App/
+├── assets/
+│   ├── logo.png
+│   └── nfts/                  # 6 bundled PNG artworks
+├── docs/                      # Live interactive GitHub Pages preview
+├── lib/
+│   ├── main.dart              # Material 3 entry point
+│   ├── colors.dart            # Brand color & gradient tokens
+│   ├── models/nft_item.dart   # 17 NFT items + trending/top-seller helpers
+│   ├── screens/               # 8 interactive marketplace screens
+│   └── components/            # 9 modular Flutter widgets
+└── test/widget_test.dart      # Catalog unit tests + MyApp smoke test
 ```
 
-### Desktop
-```bash
-flutter build windows --release
-flutter build macos --release
-flutter build linux --release
-```
+## License & Author
 
-## 🎯 Key Highlights
+Released under the [MIT License](LICENSE). If you're wiring this starter to a live backend or Web3 API, you don't have to rewrite the UI; swap out `lib/models/nft_item.dart` and keep the widget layer intact.
 
-- **17 Sample NFT Items**: Varied collection with different categories (Art, Music, Gaming)
-- **Clean Architecture**: Organized components and screens for maintainability
-- **Responsive Cards**: LayoutBuilder ensures proper sizing across devices
-- **Smooth Animations**: Native Flutter animations for better UX
-- **No External Heavy Dependencies**: Minimal package usage for faster performance
-- **Production Ready**: Zero errors, all warnings resolved
-
-## 🎨 Design Reference
-
-Based on Figma design by Ahsan Khizar:
-[View Figma Design](https://www.figma.com/design/bscqGMJzqlk5zu6YYrobSM/NFT-Bazaar-%E2%80%93-Flutter-App-UI-by-Ahsan-Khizar?node-id=36-6&p=f&t=iMBGcag3AlhP7cI8-0)
-
-## 📊 App Statistics
-
-- **Total Screens**: 8
-- **Custom Components**: 8
-- **NFT Items**: 17
-- **Lines of Code**: ~2000+
-- **Build Status**: ✅ Passing
-- **Flutter Analyze**: 0 errors, 0 warnings
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 👨‍💻 Developer
-
-Created with ❤️ by the Flutter community
-
-## 📞 Support
-
-For support, email or open an issue in this repository.
-
----
-
-<div align="center">
-  <strong>Made with Flutter 💙</strong>
-</div>
+Built by **Ahsan Khizar** | [Portfolio (ahsankhizar.me)](https://ahsankhizar.me) | [LinkedIn](https://www.linkedin.com/in/ahsankhizar5/) | [GitHub](https://github.com/ahsankhizar5)
